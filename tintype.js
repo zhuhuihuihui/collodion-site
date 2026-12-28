@@ -10,6 +10,19 @@
     ambrotype: { name: "Ambrotype (milky)", hi: [0.93, 0.9, 0.84], lo: [0.16, 0.15, 0.14] }
   };
 
+  // Tone names for the translated pages, keyed by <html lang>; English is the fallback.
+  var TONE_NAMES = {
+    de: ["Ferrotypie (warm)", "Silber (kühl)", "Ambrotypie (milchig)"],
+    es: ["Ferrotipo (cálido)", "Plata (frío)", "Ambrotipo (lechoso)"],
+    fr: ["Ferrotype (chaud)", "Argent (froid)", "Ambrotype (laiteux)"],
+    ja: ["ティンタイプ（暖色）", "シルバー（寒色）", "アンブロタイプ（乳白色）"],
+    ko: ["틴타입 (따뜻한 톤)", "실버 (차가운 톤)", "암브로타입 (우윳빛)"],
+    "zh-Hans": ["锡版（暖调）", "银版（冷调）", "玻璃版（乳白）"],
+    "zh-Hant": ["錫版（暖調）", "銀版（冷調）", "玻璃版（乳白）"]
+  };
+  var LANG = (typeof document !== "undefined" && document.documentElement.lang) || "en";
+  if (TONE_NAMES[LANG]) ["tintype", "silver", "ambrotype"].forEach(function (k, i) { TONES[k].name = TONE_NAMES[LANG][i]; });
+
   function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
 
   // Monochrome value 0..1. blue = 0 is an ordinary black and white mix (Rec. 709 luma);
