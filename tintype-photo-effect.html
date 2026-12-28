@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tintype Photo Effect: Free Online Tintype Filter</title>
+<meta name="description" content="Turn a photo into a tintype-style plate in your browser: blue-sensitive black and white, warm silver tone, vignette and grain. Free; nothing is uploaded.">
+<link rel="canonical" href="https://scottzhu.com/collodion-site/tintype-photo-effect.html">
+<meta name="apple-itunes-app" content="app-id=6816583525">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Scott Zhu Apps">
+<meta property="og:title" content="Tintype Photo Effect: Free Online Tintype Filter"><meta property="og:description" content="Turn a photo into a tintype-style plate in your browser: blue-sensitive black and white, warm silver tone, vignette and grain. Free; nothing is uploaded.">
+<meta property="og:url" content="https://scottzhu.com/collodion-site/tintype-photo-effect.html"><meta property="og:image" content="https://scottzhu.com/collodion-site/plate.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tintype Photo Effect: Free Online Tintype Filter">
+<meta name="twitter:description" content="Turn a photo into a tintype-style plate in your browser: blue-sensitive black and white, warm silver tone, vignette and grain. Free; nothing is uploaded."><meta name="twitter:image" content="https://scottzhu.com/collodion-site/plate.jpg">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tintype Photo Effect", "url": "https://scottzhu.com/collodion-site/tintype-photo-effect.html", "description": "Applies a tintype-style look to a photo on a canvas in the browser. The photo is not uploaded.", "applicationCategory": "PhotographyApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Scott Zhu", "url": "https://scottzhu.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my photo uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The photo is read and processed by your browser on this page, in a canvas. It is never sent to a server, and the page works offline once it has loaded."}}, {"@type": "Question", "name": "Why do red lips turn dark?", "acceptedAnswer": {"@type": "Answer", "text": "Collodion plates were sensitive to blue light and nearly blind to red, so red things came out dark and blue skies came out white. The Blue sensitivity slider mimics that colour response."}}, {"@type": "Question", "name": "Is this the same as the Collodion app?", "acceptedAnswer": {"@type": "Answer", "text": "No. This page is a quick, loose approximation. The Collodion iPhone app does the full wet-plate simulation, with three tuned plates, Petzval edge softness, an uneven pour, a live viewfinder and full-resolution saves."}}, {"@type": "Question", "name": "What size is the saved image?", "acceptedAnswer": {"@type": "Answer", "text": "The page works on a copy up to 1600 pixels on the long side, to stay fast on phones. Save it as a JPEG with the Save button."}}]}</script>
+</head><body><main>
+<nav><a href="./">Collodion</a><a href="tintype-photo-effect.html">Tintype effect</a><a href="tintype-vs-ambrotype-vs-daguerreotype.html">Plates</a><a href="why-tintype-lips-look-black.html">Why lips go dark</a><a href="support">Support</a></nav>
+<p class="k">Free tool · works in your browser</p>
+<h1>Tintype photo effect</h1>
+<p>Pick a photo and this page turns it into a tintype-style plate: blue-sensitive black and white, a warm silver tone, a dark edge and grain. Your photo stays on your device. It is processed right here in the browser and never uploaded.</p>
+
+<div class="tool" id="tool">
+<label class="file">Choose a photo<input type="file" id="pick" accept="image/*"></label>
+<p class="note" id="status" role="status">No photo chosen yet. Portraits work best.</p>
+<canvas id="cv" width="800" height="1000" hidden aria-label="Your photo with the tintype effect"></canvas>
+<div id="controls" hidden>
+<label for="tone">Plate tone</label><select id="tone"></select>
+<div class="grid">
+<div><label for="blue">Blue sensitivity <span id="blue-v"></span></label><input type="range" id="blue" min="0" max="1" step="0.05" value="1"></div>
+<div><label for="exposure">Exposure <span id="exposure-v"></span></label><input type="range" id="exposure" min="-1.5" max="1.5" step="0.1" value="0.3"></div>
+<div><label for="vignette">Vignette <span id="vignette-v"></span></label><input type="range" id="vignette" min="0" max="1" step="0.05" value="0.8"></div>
+<div><label for="grain">Grain <span id="grain-v"></span></label><input type="range" id="grain" min="0" max="1" step="0.05" value="0.35"></div></div>
+<button type="button" id="save">Save image</button><button type="button" id="orig" aria-pressed="false">Show original</button>
+</div></div>
+
+<h2>How to use it</h2>
+<p>Tap <strong>Choose a photo</strong> and pick one from your phone or computer. The plate appears straight away. Then adjust it:</p>
+<ul><li><strong>Plate tone</strong>: warm tintype silver on black iron, a cool silver studio plate, or a milkier ambrotype with lifted blacks.</li>
+<li><strong>Blue sensitivity</strong>: at full, the mix is blue-heavy and nearly blind to red, like a collodion plate. Lips and red cheeks go dark, skin goes pale, blue skies go white. At zero it is an ordinary black and white conversion, which shows how big the difference is.</li>
+<li><strong>Exposure</strong>: brighter or darker, in stops. Faces usually look best a little bright.</li>
+<li><strong>Vignette</strong> darkens the corners the way old portrait lenses did, and <strong>Grain</strong> adds silver texture.</li></ul>
+<p>Use <strong>Show original</strong> to compare, and <strong>Save image</strong> to download the plate as a JPEG. The saved copy is up to 1600 pixels on the long side.</p>
+<h2>Why it looks like this</h2>
+<p>Tintypes and ambrotypes were made with wet collodion and silver salts that react mostly to blue and ultraviolet light. Red barely registers, so the portraits of the 1850s to 1880s have dark lips, pale skin and white skies. A normal black and white conversion does the opposite and leans on red and green. Read <a href="why-tintype-lips-look-black.html">why tintype lips look black</a> for the longer story, and <a href="tintype-vs-ambrotype-vs-daguerreotype.html">tintype vs ambrotype vs daguerreotype</a> for how the plates differ.</p>
+<p>This page only mimics the look loosely: a colour mix, a contrast curve, a tone, a vignette and noise. It does not model lens softness or the pour of the plate. For a true plate look, and for full-resolution prints, use the app.</p>
+
+<h2>FAQ</h2>
+<h3>Is my photo uploaded?</h3>
+<p>No. The photo is read and processed by your browser on this page, in a canvas. It is never sent to a server, and the page works offline once it has loaded.</p>
+<h3>Why do red lips turn dark?</h3>
+<p>Collodion plates were sensitive to blue light and nearly blind to red, so red things came out dark and blue skies came out white. The Blue sensitivity slider mimics that colour response.</p>
+<h3>Is this the same as the Collodion app?</h3>
+<p>No. This page is a quick, loose approximation. The Collodion iPhone app does the full wet-plate simulation, with three tuned plates, Petzval edge softness, an uneven pour, a live viewfinder and full-resolution saves.</p>
+<h3>What size is the saved image?</h3>
+<p>The page works on a copy up to 1600 pixels on the long side, to stay fast on phones. Save it as a JPEG with the Save button.</p>
+
+<div class="cta"><h2>Get the full version on iPhone</h2>
+<p>Collodion is a wet plate camera for iPhone. It runs the real plate simulation live in the viewfinder, so you compose and shoot as a plate, with three tuned plates (Tintype, Silver and Ambrotype), Petzval edge fall-off, exposure, grain and softness dials, and full-resolution saves to Photos. You can also develop any photo from your library. Collodion is a paid app: $2.99 once in the US, with no subscription, no ads and no account.</p>
+<p><a class="btn" href="https://apps.apple.com/app/id6816583525?ct=web-collodion-tool">Get Collodion on the App Store · $2.99</a></p></div>
+<footer>© 2026 Scott Zhu · <a href="privacy">Privacy</a> · <a href="support">Support</a> · <a href="https://scottzhu.com/apps.html">More apps</a></footer></main>
+<script src="tintype.js"></script>
+<script>
+(function () {
+  var T = window.Tintype, $ = function (id) { return document.getElementById(id); };
+  var cv = $("cv"), ctx = cv.getContext("2d"), source = null, showingOriginal = false, MAX = 1600;
+  Object.keys(T.TONES).forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = T.TONES[k].name; $("tone").appendChild(o); });
+  function opts() { return { tone: $("tone").value, blue: +$("blue").value, exposure: +$("exposure").value, vignette: +$("vignette").value, grain: +$("grain").value }; }
+  function labels() {
+    $("blue-v").textContent = Math.round(+$("blue").value * 100) + "%";
+    var e = +$("exposure").value; $("exposure-v").textContent = (e > 0 ? "+" : e < 0 ? "\u2212" : "") + Math.abs(e).toFixed(1);
+    $("vignette-v").textContent = Math.round(+$("vignette").value * 100) + "%";
+    $("grain-v").textContent = Math.round(+$("grain").value * 100) + "%";
+  }
+  var pending = 0;
+  function render() {
+    labels();
+    if (!source) return;
+    cancelAnimationFrame(pending);
+    pending = requestAnimationFrame(function () {
+      ctx.drawImage(source, 0, 0, cv.width, cv.height);
+      if (showingOriginal) return;
+      var img = ctx.getImageData(0, 0, cv.width, cv.height);
+      T.develop(img.data, cv.width, cv.height, opts());
+      ctx.putImageData(img, 0, 0);
+    });
+  }
+  $("pick").addEventListener("change", function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    $("status").textContent = "Developing…";
+    var url = URL.createObjectURL(file), im = new Image();
+    im.onload = function () {
+      var s = Math.min(1, MAX / Math.max(im.naturalWidth, im.naturalHeight));
+      cv.width = Math.max(1, Math.round(im.naturalWidth * s)); cv.height = Math.max(1, Math.round(im.naturalHeight * s));
+      source = im; cv.hidden = false; $("controls").hidden = false;
+      $("status").textContent = "Done. Your photo stayed on this device. Adjust the plate below.";
+      render();
+    };
+    im.onerror = function () {
+      URL.revokeObjectURL(url);
+      $("status").textContent = "This browser can't open that file. Try a JPEG or PNG (on a computer, HEIC photos may need converting first).";
+    };
+    im.src = url;
+  });
+  ["tone", "blue", "exposure", "vignette", "grain"].forEach(function (id) { $(id).addEventListener("input", render); $(id).addEventListener("change", render); });
+  $("orig").addEventListener("click", function () {
+    showingOriginal = !showingOriginal; this.setAttribute("aria-pressed", String(showingOriginal));
+    this.textContent = showingOriginal ? "Show plate" : "Show original"; render();
+  });
+  $("save").addEventListener("click", function () {
+    if (!source) return;
+    var wasOriginal = showingOriginal; showingOriginal = false;
+    ctx.drawImage(source, 0, 0, cv.width, cv.height);
+    var img = ctx.getImageData(0, 0, cv.width, cv.height); T.develop(img.data, cv.width, cv.height, opts()); ctx.putImageData(img, 0, 0);
+    showingOriginal = wasOriginal;
+    cv.toBlob(function (blob) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "tintype.jpg";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      render();
+    }, "image/jpeg", 0.92);
+  });
+  labels();
+})();
+</script></body></html>
